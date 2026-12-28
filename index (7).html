@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mechanické kmitání | Fyzikální laboratoř</title>
+<style>
+:root{color-scheme:light;--ink:#172b3e;--muted:#607487;--line:#dce5eb;--paper:#f0f4f7;--blue:#12689c;--green:#16836f;--red:#c14e45;--violet:#8656ac}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}header{background:#102b40;color:white;padding:22px max(24px,calc((100vw - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0;font-weight:650}header p{margin:5px 0 0;color:#b6cddb;font-size:15px}main{max-width:1480px;margin:auto;padding:20px 24px 36px}.shell{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.left{display:grid;gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 2px 6px #16364a06}.section{padding:18px}.topline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h2{font-size:20px;margin:0}h3{font-size:16px;margin:0 0 14px}small,.hint{color:var(--muted);font-size:14px}.hint{margin:8px 0}button,select{font:inherit;border:1px solid #c9d6df;background:white;border-radius:8px;padding:8px 13px;color:var(--ink);cursor:pointer}button:hover{background:#edf5fa}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78c4ef;outline-offset:3px}.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:650}.primary:hover{background:#0b557f}.tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.tools button{font-size:14px}.headbtn{background:transparent;color:white;border:1px solid #6f899b}.headbtn:hover{background:#25475d}.scene{width:100%;height:258px;display:block;touch-action:none;background:#f8fbfd;border-block:1px solid var(--line)}.readings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 18px}.reading{padding-left:12px;border-left:3px solid #90a7b6}.reading span{display:block;color:var(--muted);font-size:13px}.reading strong{font-size:clamp(17px,2.4vw,25px);font-variant-numeric:tabular-nums;white-space:nowrap}.transport{padding:0 18px 17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.time{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:650}.control{margin:0 0 15px}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:550}.labelrow output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:650;text-align:right}input[type=range]{width:100%;accent-color:var(--blue);height:22px;margin:4px 0 0;cursor:pointer}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}.checks label{display:flex;align-items:center;gap:7px;cursor:pointer}.checks input{accent-color:var(--blue);width:16px;height:16px}.formula{font-size:15px;background:#edf5fa;border-radius:8px;padding:12px;margin:10px 0;line-height:1.7}.graph{display:block;width:100%;height:155px}.graphrow{padding:12px 15px 3px;border-top:1px solid var(--line)}.legend{font-size:14px;font-weight:650;display:flex;gap:15px;flex-wrap:wrap;align-items:center}.legend b{font-weight:600}.graph-info{font-size:13px;color:var(--muted)}.mode{display:flex;gap:8px;margin:14px 0}.mode button{flex:1;font-size:14px}.mode button.active{background:#e2f0f8;border-color:#76acc9;color:#125b88;font-weight:650}.bottom{display:grid;gap:10px}.preset{width:100%}.status{font-size:13px;color:var(--muted);min-height:20px}.x{color:var(--blue)}.v{color:var(--green)}.a{color:var(--red)}.e{color:var(--violet)}[hidden]{display:none!important}@media(max-width:850px){.shell{grid-template-columns:1fr}.side{grid-row:2}.left{display:contents}.sim{grid-row:1}.graphs{grid-row:3}.equations{grid-row:4}}@media(max-width:480px){main{padding:12px}header{padding:15px;align-items:flex-start}.headbtn{font-size:13px;padding:7px}.scene{height:210px}.readings{grid-template-columns:1fr 1fr}.transport{padding:0 12px 12px}.time{margin-left:0}.section{padding:14px}}
+.modelnav{margin-bottom:18px;padding:14px 18px}.navhead{display:flex;align-items:center;gap:14px;margin-bottom:10px}.navhead h2{font-size:16px}#models{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}#models button{font-size:14px;padding:9px 10px;text-align:left;min-height:43px;line-height:1.2}#models button.active{background:#e2f0f8;border-color:#76acc9;color:#125b88;font-weight:650;box-shadow:inset 3px 0 #12689c}#models button:hover{border-color:#76acc9}.second{color:#d97706}#modeInfo{margin:8px 0 0;font-size:14px;color:#607487}#modelDescription{max-width:740px}@media(max-width:850px){#models{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){#models{grid-template-columns:repeat(2,minmax(0,1fr))}.modelnav{padding:10px}.navhead{margin-bottom:8px}} #sumGX{height:260px}#sumScene{height:280px}.sum-control-title{margin:18px 0 10px}.sum-control-title:first-child{margin-top:16px}#sumShell .formula{overflow-wrap:anywhere}#sumShell .readings{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#sumShell .reading{padding-left:8px}#sumShell .reading strong{font-size:clamp(16px,2.4vw,25px)}#sumShell .reading span{font-size:12px}.sum-quick{padding:10px 18px 4px;display:grid;gap:12px}.sum-quick .control{margin:0}.sum-phases{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}.sum-phases button{flex:1;font-size:13px;padding:7px 8px;white-space:nowrap}#sumShell .legend{gap:9px;font-size:13px}#sumShell .graphrow{padding-inline:10px}.sum-legend-swatch{display:inline-block;width:17px;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}.sum-legend-swatch.dashed{border-top-style:dashed}#sumScene{touch-action:auto}#sumGX{cursor:crosshair}@media(max-width:850px){#sumShell .graphs{grid-row:2}#sumShell .side{grid-row:3}}@media(max-width:480px){#sumGX{height:245px}#sumScene{height:265px}#sumShell .readings{padding:12px 10px}#sumShell .reading strong{font-size:16px}#sumShell .reading span{font-size:11px}.sum-quick{padding-inline:12px}}#sumShell .sum-curve-toggle{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}#sumShell .sum-curve-toggle input{width:16px;height:16px;margin:0;accent-color:currentColor;cursor:pointer}#sumShell .sum-curve-toggle:has(input:not(:checked)) b{opacity:.55}</style></head>
+<body><header><div><h1>Mechanické kmitání</h1><p>Interaktivní fyzikální laboratoř</p></div><button class="headbtn" id="full">Celá obrazovka</button></header>
+<main><nav class="panel modelnav" aria-label="Výběr fyzikálního modelu"><div class="navhead"><h2>Fyzikální modely</h2><span class="hint">Vyber soustavu</span></div><div id="models"></div></nav><div class="shell" id="originalShell"><div class="left">
+<section class="panel sim"><div class="section topline"><div><h2 id="modelTitle">Vodorovný harmonický oscilátor</h2><p class="hint" id="modelDescription">Ideální soustava bez tření</p></div><span class="hint" id="dragHint">Uchop závaží a vychyl ho</span></div>
+<canvas id="scene" class="scene" aria-label="Animace závaží na vodorovné pružině"></canvas>
+<div class="readings"><div class="reading" style="border-color:var(--blue)"><span id="xl">Poloha x</span><strong class="x" id="xr"></strong></div><div class="reading" style="border-color:var(--green)"><span id="vl">Rychlost v</span><strong class="v" id="vr"></strong></div><div class="reading" style="border-color:var(--red)"><span id="al">Zrychlení a</span><strong class="a" id="ar"></strong></div><div class="reading" style="border-color:var(--violet)"><span>Mechanická energie</span><strong class="e" id="er"></strong></div></div>
+<div class="transport"><button class="primary" id="play">▶ Spustit</button><button id="step" title="Krok 0,1 s">Krok +0,1 s</button><button id="reset">Reset času</button><label class="hint" for="speed">Rychlost</label><select id="speed"><option>.25</option><option>.5</option><option selected>1</option><option>2</option><option>3</option></select><span class="time" id="time">t = 0,00 s</span></div></section>
+<section class="panel graphs"><div class="section topline"><div><h2>Průběh kmitání</h2><div class="hint">Společná časová osa · aktuální hodnoty na svislé čáře</div></div><div class="tools"><button id="compare">Uložit průběh</button><button id="clearCompare" hidden>Smazat srovnání</button><button id="png">PNG</button><button id="csv">CSV</button></div><div class="status" id="compareStatus" hidden></div></div>
+<div class="graphrow"><div class="legend x" id="legendX">Poloha x(t) <span class="graph-info">[m]</span></div><canvas class="graph" id="gx"></canvas></div>
+<div class="graphrow"><div class="legend v" id="legendV">Rychlost v(t) <span class="graph-info">[m/s]</span></div><canvas class="graph" id="gv"></canvas></div>
+<div class="graphrow"><div class="legend a" id="legendA">Zrychlení a(t) <span class="graph-info">[m/s²]</span></div><canvas class="graph" id="ga"></canvas></div>
+<div class="graphrow" id="energyRow"><div class="legend"><b class="v">Kinetická</b><b class="x">Potenciální</b><b class="e">Celková energie</b><b style="color:#aa7950" id="lostLegend" hidden>Rozptýlená</b><b style="color:#be7700" id="workLegend" hidden>Práce buzení</b><span class="graph-info">[J]</span></div><canvas class="graph" id="ge"></canvas></div></section>
+<section class="panel section equations" id="equations"><h2>Pohybové rovnice</h2><div class="formula" id="math"></div><p class="hint" id="mathHint"></p></section>
+</div>
+<aside class="panel section side"><h2>Nastavení</h2><div class="mode"><button id="ideal" class="active">Ideální</button><button id="real">Tlumený</button></div><div id="controls"></div><div id="modeInfo"></div><div class="hint" id="relation"></div><hr><h3>Zobrazení</h3><div class="checks">
+<label><input type="checkbox" id="force" checked>Síly</label><label><input type="checkbox" id="velocity" checked>Rychlost</label><label><input type="checkbox" id="acceleration">Zrychlení</label><label><input type="checkbox" id="equilibrium" checked>Rovnováha</label><label><input type="checkbox" id="energy" checked>Energie</label><label><input type="checkbox" id="values" checked>Hodnoty</label><label><input type="checkbox" id="formulas" checked>Rovnice</label><label><input type="checkbox" id="lock">Fixní měřítko</label></div><hr><h3>Přednastavené experimenty</h3><div class="bottom"><select class="preset" id="preset"><option value="">Vyber experiment…</option><option value="basic">Ideální oscilátor</option><option value="heavy">Těžší závaží</option><option value="stiff">Tužší pružina</option><option value="under">Podkritické tlumení</option><option value="critical">Kritické tlumení</option><option value="over">Nadkritické tlumení</option></select><button id="defaults">Výchozí nastavení</button></div><p class="hint">Změna fyzikálních parametrů zahájí nový experiment od t = 0.</p></aside>
+</div><div class="shell" id="sumShell" hidden>
+<div class="left">
+<section class="panel sim">
+<div class="section"><h2>Skládání harmonických kmitů a rázy</h2><p class="hint">Vozík kmitá vůči zemi a závaží vůči vozíku. Výchylka závaží vůči zemi je součtem obou kmitů.</p></div>
+<canvas id="sumScene" class="scene" aria-label="Animace vozíku na pružině a závaží na druhé pružině"></canvas>
+<div class="readings"><div class="reading" style="border-color:#12689c"><span>Vozík x₁</span><strong class="x" id="sumX1"></strong></div><div class="reading" style="border-color:#d97706"><span>Vůči vozíku x₂</span><strong class="second" id="sumX2"></strong></div><div class="reading" style="border-color:#16836f"><span>Součet x₁ + x₂</span><strong class="v" id="sumX"></strong></div></div>
+<div class="sum-quick">
+<div class="control"><label class="labelrow" for="sumScrub"><span>Čas</span><output id="sumScrubOut">0,00 s</output></label><input id="sumScrub" type="range" min="0" max="2" step="0.001" value="0"></div>
+<div class="control"><label class="labelrow" for="sumPhase"><span>Počáteční fázový rozdíl φ₂ − φ₁</span><output id="sumPhaseOut">75°</output></label><input id="sumPhase" type="range" min="0" max="360" step="1" value="75"><div class="sum-phases"><button id="sumPhase0">Souhlasná fáze</button><button id="sumPhase90">Posun o π/2</button><button id="sumPhase180">Protifáze</button></div></div></div>
+<div class="transport"><button class="primary" id="sumPlay">▶ Spustit</button><button id="sumStep">Krok +0,1 s</button><button id="sumReset">Reset času</button><label class="hint" for="sumSpeed">Rychlost</label><select id="sumSpeed"><option>.25</option><option>.5</option><option selected>1</option><option>2</option><option>3</option></select><span class="time" id="sumTime">t = 0,00 s</span></div>
+</section>
+<section class="panel graphs">
+<div class="section topline"><div><h2>Průběh kmitání</h2><p class="hint">Barevné body ukazují okamžité výchylky. Graf se při běhu posouvá.</p></div><div class="tools"><button id="sumPng">PNG</button><button id="sumCsv">CSV</button></div></div>
+<div class="graphrow"><div class="sum-phases"><button id="sumEnvelopeToggle" aria-pressed="false">Zobrazit obálku</button><button id="sumRatesToggle" aria-pressed="false">Zobrazit v, a</button></div><div class="legend"><label class="x sum-curve-toggle"><input type="checkbox" id="sumShow1" checked><b>První kmit</b></label><label class="second sum-curve-toggle"><input type="checkbox" id="sumShow2" checked><b>Druhý kmit</b></label><b class="v">Výsledný kmit</b><b class="e" id="sumLegendEnvelope" hidden><span class="sum-legend-swatch dashed"></span>Obálka</b><span class="graph-info">[m]</span></div><canvas class="graph" id="sumGX" aria-label="Graf polohy a obálky"></canvas></div>
+<div class="graphrow" id="sumVRow"><div class="legend"><b class="v">Rychlost výsledného kmitu</b><span class="graph-info">[m/s]</span></div><canvas class="graph" id="sumGV"></canvas></div>
+<div class="graphrow" id="sumARow"><div class="legend"><b class="v">Zrychlení výsledného kmitu</b><span class="graph-info">[m/s²]</span></div><canvas class="graph" id="sumGA"></canvas></div>
+</section>
+<section class="panel section equations"><h2>Pohybové rovnice</h2><div class="formula">x₁(t) = A₁ sin(2πf₁t + φ₁)<br>x₂(t) = A₂ sin(2πf₂t + φ₂)<br><b>x(t) = x₁(t) + x₂(t)</b><br>R(t) = √(A₁² + A₂² + 2A₁A₂ cos(2π(f₁ − f₂)t + φ₁ − φ₂))<br>−R(t) ≤ x(t) ≤ R(t)</div><p class="hint">Při blízkých frekvencích vznikají rázy. Pro stejné amplitudy se obálka zjednoduší na R(t) = 2A|cos(π(f₁ − f₂)t + (φ₁ − φ₂)/2)|. V tomto názorném kinematickém modelu jsou oba kmity předepsané nezávisle; pružiny znázorňují pohyb, nikoli výpočet skutečné dynamiky spřažených těles. Tu nalezneš v modelu Vázané oscilátory.</p></section>
+</div>
+<aside class="panel section side"><h2>Nastavení</h2><div id="sumControls"></div>
+<div class="formula" id="sumRelation"></div>
+<hr><h3>Zobrazení</h3><div class="checks"><label><input type="checkbox" id="sumEnvelope">Obálka</label><label><input type="checkbox" id="sumRates">Grafy v, a</label></div>
+<hr><h3>Přednastavené experimenty</h3><div class="bottom"><select class="preset" id="sumPreset"><option value="">Vyber experiment…</option><option value="beats">Rázy – blízké frekvence</option><option value="unequal">Rázy – různé amplitudy</option><option value="inphase">Souhlasná fáze</option><option value="quarter">Posun o π/2</option><option value="opposite">Opačná fáze</option><option value="harmonic">Různé frekvence 1 : 2</option></select><button id="sumDefaults">Výchozí nastavení</button></div><p class="hint">Změna parametrů zahájí nový experiment od t = 0. Frekvence a perioda jsou vzájemně propojené.</p></aside>
+</div>
+</main><script src="physics.js?v=2"></script><script src="app.js?v=2"></script><script>(()=>{
+'use strict';
+const el=id=>document.getElementById(id), old=el('originalShell'), panel=el('sumShell'), nav=el('models');
+const base={A1:.02,A2:.02,f1:1,f2:1,ph1:0,ph2:75,window:2};
+let cfg={...base}, t=0, active=false, playing=false,last=0;
+const C={one:'#12689c',two:'#d97706',sum:'#16836f',env:'#8656ac'}, tau=2*Math.PI;
+const format=(n,d=2)=>(Math.abs(n)<.5*10**(-d)?0:n).toLocaleString('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d});
+function state(time){
+ const w1=tau*cfg.f1,w2=tau*cfg.f2, q1=w1*time+cfg.ph1*Math.PI/180,q2=w2*time+cfg.ph2*Math.PI/180;
+ const x1=cfg.A1*Math.sin(q1),x2=cfg.A2*Math.sin(q2);
+ const v1=cfg.A1*w1*Math.cos(q1),v2=cfg.A2*w2*Math.cos(q2);
+ const a1=-w1*w1*x1,a2=-w2*w2*x2;
+ const delta=(w1-w2)*time+(cfg.ph1-cfg.ph2)*Math.PI/180;
+ return {x1,x2,x:x1+x2,v1,v2,v:v1+v2,a1,a2,a:a1+a2,R:Math.hypot(cfg.A1+cfg.A2*Math.cos(delta),cfg.A2*Math.sin(delta))};
+}
+const btn=document.createElement('button');btn.id='model-superposition';btn.textContent='Skládání kmitů a rázy';btn.setAttribute('aria-pressed','false');nav.append(btn);
+function setPlaying(value){playing=value;el('sumPlay').textContent=playing?'Ⅱ Pozastavit':'▶ Spustit';last=0;}
+btn.onclick=()=>{
+ if(active)return;
+ if(running){running=false;syncPlay();}
+ active=true;old.hidden=true;panel.hidden=false;
+ for(const b of nav.querySelectorAll('button')){b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));}
+ draw();
+};
+nav.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!active||!b||b===btn)return;
+ setPlaying(false);active=false;panel.hidden=true;old.hidden=false;
+ for(const n of nav.querySelectorAll('button')){n.classList.toggle('active',n===b);n.setAttribute('aria-pressed',String(n===b));}
+ requestAnimationFrame(()=>{if(!active)paint();});
+},true);
+window.removeEventListener('resize',paint);
+window.addEventListener('resize',()=>active?draw():paint());
+const specs=[['A1','Amplituda A₁',0,.5,.001,'m'],['f1','Frekvence f₁',.1,5,.01,'Hz'],['T1','Perioda T₁',.2,10,.001,'s'],['ph1','Počáteční fáze φ₁',0,360,1,'°'],['A2','Amplituda A₂',0,.5,.001,'m'],['f2','Frekvence f₂',.1,5,.01,'Hz'],['T2','Perioda T₂',.2,10,.001,'s'],['ph2','Počáteční fáze φ₂',0,360,1,'°'],['window','Zobrazený časový úsek',2,30,1,'s']];
+const controls=el('sumControls');
+for(const [key,label,min,max,step,unit] of specs){
+ if(key==='A1'||key==='A2'||key==='window'){const h=document.createElement('h3');h.className='sum-control-title';h.textContent=key==='A1'?'První kmit':key==='A2'?'Druhý kmit':'Časová osa';controls.append(h);}
+ const row=document.createElement('div');row.className='control';row.innerHTML='<label class="labelrow" for="sumParam-'+key+'"><span>'+label+'</span><output id="sumOutput-'+key+'"></output></label><input id="sumParam-'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">';
+ controls.append(row);
+ el('sumParam-'+key).addEventListener('input',e=>{const val=Number(e.target.value);if(key[0]==='T')cfg['f'+key[1]]=1/val;else cfg[key]=val;t=0;setPlaying(false);updateControls();draw();});
+}
+function updateControls(){
+ for(const [key,,,,,unit] of specs){const val=key[0]==='T'?1/cfg['f'+key[1]]:cfg[key];el('sumParam-'+key).value=val;el('sumOutput-'+key).textContent=format(val,key==='window'||key.startsWith('ph')?0:3)+' '+unit;}
+ const phase=((cfg.ph2-cfg.ph1)%360+360)%360;
+ el('sumPhase').value=phase;el('sumPhaseOut').textContent=phase+'°';el('sumScrub').max=cfg.window;
+ const d=Math.abs(cfg.f1-cfg.f2);
+ el('sumRelation').innerHTML='Rozdíl frekvencí: <b>'+format(d,3)+' Hz</b><br>Perioda obálky: <b>'+(d<1e-10?'— (konstantní)':format(1/d,3)+' s')+'</b><br>Rₘᵢₙ = '+format(Math.abs(cfg.A1-cfg.A2),3)+' m'+(d<1e-10?' (pro proměnnou fázi)':'')+'<br>Rₘₐₓ = '+format(cfg.A1+cfg.A2,3)+' m';
+ if(d<1e-10)el('sumRelation').innerHTML='Stejná frekvence: <b>'+format(cfg.f1,3)+' Hz</b><br>Konstantní amplituda součtu: <b>'+format(state(0).R,3)+' m</b><br>Rázy nevznikají.';
+}
+function canvas(c){const r=c.getBoundingClientRect(),D=Math.min(window.devicePixelRatio||1,2),W=r.width,H=r.height;if(W<=0||H<=0)return null;if(c.width!==Math.round(W*D)||c.height!==Math.round(H*D)){c.width=Math.round(W*D);c.height=Math.round(H*D);}const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);return {g,W,H};}
+function line(g,points,color,width=1,dash=[]){g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.beginPath();for(let i=0;i<points.length;i++){const [x,y]=points[i];if(i)g.lineTo(x,y);else g.moveTo(x,y);}g.stroke();g.setLineDash([]);}
+function scene(q){const a=canvas(el('sumScene'));if(!a)return;const {g,W,H}=a;
+ const ground=H-24, cartY=ground-38, cartH=20, nominal=W*.31, cartW=W*.55;
+ const zero=nominal+cartW*.68, max=Math.max(.001,cfg.A1,cfg.A2), scale=W*.085/max;
+ const cartX=nominal+q.x1*scale, massCenter=zero+q.x*scale, movingZero=zero+q.x1*scale;
+ const massW=Math.min(68,W*.145), massH=42, massY=cartY-massH-2, wallX=W*.055;
+ function box(x,y,w,h,fill){g.fillStyle=fill;g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,5);else g.rect(x,y,w,h);g.fill();}
+ function spring(x1,x2,y,height,color){const pts=[[x1,y],[x1+(x2-x1)*.07,y]];for(let i=1;i<=16;i++)pts.push([x1+(x2-x1)*(.07+.86*i/17),y+(i%2?height:-height)]);pts.push([x2-(x2-x1)*.07,y],[x2,y]);line(g,pts,color,2);}
+ function dot(x,y,c){g.fillStyle=c;g.beginPath();g.arc(x,y,3.8,0,tau);g.fill();}
+ function arrow(from,to,y,c){line(g,[[from,y],[to,y]],c,3);dot(to,y,c);if(Math.abs(to-from)>10){const s=Math.sign(to-from);line(g,[[to-6*s,y-4],[to,y],[to-6*s,y+4]],c,1.8);}}
+ g.fillStyle='#f8fbfd';g.fillRect(0,0,W,H);
+ // Shared displacement scale. The reference for x2 moves together with the cart.
+ line(g,[[zero,15],[zero,ground]],'#9aaebc',1,[4,4]);
+ line(g,[[movingZero,72],[movingZero,massY]],C.one,1,[3,4]);
+ line(g,[[massCenter,32],[massCenter,massY]],C.sum,1,[3,4]);
+ g.font='600 12px system-ui';g.textAlign='left';g.textBaseline='middle';
+ const arrows=[['x = x₁ + x₂',q.x,zero,massCenter,C.sum],['x₂ vůči vozíku',q.x2,movingZero,massCenter,C.two],['x₁ vozíku',q.x1,zero,movingZero,C.one]];
+ arrows.forEach(([label,value,from,to,c],i)=>{const y=23+i*32;g.fillStyle=c;g.fillText(label+' = '+format(value*100,2)+' cm',10,y);arrow(from,to,y,c);});
+ // Floor and fixed left wall.
+ line(g,[[wallX,cartY-64],[wallX,ground],[W-13,ground]],'#8195a3',3);
+ for(let i=0;i<5;i++)line(g,[[wallX-7,cartY-60+i*15],[wallX,cartY-67+i*15]],'#8195a3',1);
+ spring(wallX,cartX,cartY+8,7,'#8497a4');
+ // Cart, rolling wheels, moving spring support.
+ box(cartX,cartY,cartW,cartH,C.one);
+ for(const x of [cartX+cartW*.15,cartX+cartW*.85]){g.beginPath();g.arc(x,ground-9,9,0,tau);g.fillStyle='#91a5b2';g.fill();g.beginPath();g.arc(x,ground-9,3,0,tau);g.fillStyle='#eef4f7';g.fill();}
+ line(g,[[cartX+9,cartY],[cartX+9,massY-9]],C.one,3);
+ spring(cartX+9,massCenter-massW/2,massY+massH/2,8,'#8497a4');
+ box(massCenter-massW/2,massY,massW,massH,C.two);
+ g.fillStyle='white';g.textAlign='center';g.font='600 12px system-ui';g.fillText('m₂',massCenter,massY+massH/2);
+ g.font='600 '+(W<420?10:13)+'px system-ui';g.fillText('Pohyblivý vozík m₁',cartX+cartW/2,cartY+cartH/2);
+ g.font='11px system-ui';g.fillStyle='#607487';g.textAlign='left';g.fillText('Výchylky názorně zvětšeny',10,H-8);
+}
+function range(){const end=Math.max(cfg.window,t);return [end-cfg.window,end];}
+function chart(id,k,q){const c=el(id),b=canvas(c);if(!b)return;const {g,W,H}=b;const [start,end]=range();
+ const L=W<400?44:62,R=W-15,T=12,B=H-32,span=end-start;
+ const amp=cfg.A1+cfg.A2, w1=tau*cfg.f1,w2=tau*cfg.f2;
+ const peak=Math.max(.001,k==='x'?amp:k==='v'?cfg.A1*w1+cfg.A2*w2:cfg.A1*w1*w1+cfg.A2*w2*w2)*1.12;
+ const X=time=>L+(time-start)/span*(R-L),Y=v=>T+(peak-v)/(2*peak)*(B-T);
+ g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+ g.font='11px system-ui';g.fillStyle='#607487';g.textAlign='right';g.textBaseline='middle';
+ for(let i=0;i<=4;i++){const v=peak*(1-i/2),y=Y(v);line(g,[[L,y],[R,y]],i===2?'#aabcc9':'#edf1f4');g.fillText(format(v,peak<.1?3:peak<1?2:1),L-5,y);}
+ const ticks=W<420?4:6;g.textAlign='center';g.textBaseline='top';
+ for(let i=0;i<=ticks;i++){const x=L+i*(R-L)/ticks;line(g,[[x,T],[x,B]],'#e5edf2');g.fillText(format(start+span*i/ticks, cfg.window<=5?1:0),x,B+6);}
+ g.textAlign='right';g.fillText('t [s]',R,H-12);
+ let n=Math.max(Math.ceil(W*1.1),Math.ceil(span*Math.max(cfg.f1,cfg.f2)*24));n=Math.min(4500,n);
+ const paths={one:[],two:[],sum:[],env:[],neg:[]};
+ for(let i=0;i<=n;i++){const time=start+span*i/n,s=state(time),x=X(time);paths.one.push([x,Y(s[k+'1'])]);paths.two.push([x,Y(s[k+'2'])]);paths.sum.push([x,Y(s[k])]);if(k==='x'){paths.env.push([x,Y(s.R)]);paths.neg.push([x,Y(-s.R)]);}}
+ g.save();g.beginPath();g.rect(L,T,R-L,B-T);g.clip();
+ if(k==='x'&&el('sumShow1').checked)line(g,paths.one,C.one,2);
+ if(k==='x'&&el('sumShow2').checked)line(g,paths.two,C.two,2);
+ if(k==='x'&&el('sumEnvelope').checked){line(g,paths.env,'#a394b5',1.25,[5,5]);line(g,paths.neg,'#a394b5',1.25,[5,5]);}
+ line(g,paths.sum,C.sum,2.8);const tx=X(t);line(g,[[tx,T],[tx,B]],'#8b9eaa',1,[3,3]);
+ const dots=[];if(k==='x'&&el('sumShow1').checked)dots.push([q.x1,C.one]);if(k==='x'&&el('sumShow2').checked)dots.push([q.x2,C.two]);dots.push([q[k],C.sum]);
+ for(const [v,col] of dots){g.beginPath();g.arc(tx,Y(v),4,0,tau);g.fillStyle=col;g.fill();g.strokeStyle='white';g.lineWidth=1;g.stroke();}
+ g.restore();
+}
+function draw(){if(!active)return;const q=state(t);for(const [id,k] of [['sumX1','x1'],['sumX2','x2'],['sumX','x']])el(id).textContent=format(q[k]*100,2)+' cm';
+ el('sumScrub').max=Math.max(Number(el('sumScrub').max)||0,cfg.window,Math.ceil(t/cfg.window)*cfg.window);el('sumScrub').value=t;el('sumScrubOut').textContent=format(t,3)+' s';
+ const envelope=el('sumEnvelope').checked;
+ el('sumLegendEnvelope').hidden=!envelope;
+ el('sumEnvelopeToggle').textContent=envelope?'Skrýt obálku':'Zobrazit obálku';el('sumEnvelopeToggle').setAttribute('aria-pressed',String(envelope));
+ el('sumRatesToggle').textContent=el('sumRates').checked?'Skrýt v, a':'Zobrazit v, a';el('sumRatesToggle').setAttribute('aria-pressed',String(el('sumRates').checked));
+ el('sumTime').textContent='t = '+format(t,2)+' s';scene(q);chart('sumGX','x',q);
+ const rates=el('sumRates').checked;el('sumVRow').hidden=!rates;el('sumARow').hidden=!rates;if(rates){chart('sumGV','v',q);chart('sumGA','a',q);}
+}
+el('sumPlay').onclick=()=>{setPlaying(!playing);draw();};el('sumStep').onclick=()=>{setPlaying(false);t+=.1;draw();};
+ el('sumScrub').oninput=e=>{setPlaying(false);t=Number(e.target.value);draw();};
+ function setPhase(deg){cfg.ph2=(cfg.ph1+deg)%360;updateControls();draw();}
+ el('sumPhase').oninput=e=>setPhase(Number(e.target.value));
+ for(const deg of [0,90,180])el('sumPhase'+deg).onclick=()=>setPhase(deg);
+ el('sumEnvelopeToggle').onclick=()=>{el('sumEnvelope').checked=!el('sumEnvelope').checked;draw();};
+ el('sumRatesToggle').onclick=()=>{el('sumRates').checked=!el('sumRates').checked;draw();};
+ el('sumGX').onclick=e=>{const r=el('sumGX').getBoundingClientRect(),L=r.width<400?44:62,R=r.width-15;setPlaying(false);const [start,end]=range();t=start+Math.min(1,Math.max(0,(e.clientX-r.left-L)/(R-L)))*(end-start);draw();};el('sumReset').onclick=()=>{setPlaying(false);t=0;el('sumScrub').max=cfg.window;draw();};
+for(const id of ['sumShow1','sumShow2','sumEnvelope','sumRates'])el(id).onchange=draw;
+const presets={default:{},beats:{f2:1.2,ph2:0,window:10},unequal:{A1:.03,A2:.012,f2:1.2,ph2:0,window:10},inphase:{ph2:0},quarter:{ph2:90},opposite:{ph2:180},harmonic:{f2:2,ph2:0}};
+function preset(key){cfg={...base,...presets[key]};t=0;setPlaying(false);el('sumEnvelope').checked=['beats','unequal'].includes(key);updateControls();draw();}
+el('sumPreset').onchange=e=>{if(e.target.value)preset(e.target.value);};el('sumDefaults').onclick=()=>{el('sumPreset').value='';el('sumRates').checked=false;el('sumShow1').checked=true;el('sumShow2').checked=true;preset('default');};
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+el('sumCsv').onclick=()=>{const [start,end]=range(),rows=['t [s];x1 [m];x2 [m];x [m];R [m];v1 [m/s];v2 [m/s];v [m/s];a1 [m/s²];a2 [m/s²];a [m/s²]'];for(let i=0;i<=1200;i++){const time=start+(end-start)*i/1200,q=state(time);rows.push([time,q.x1,q.x2,q.x,q.R,q.v1,q.v2,q.v,q.a1,q.a2,q.a].map(v=>v.toFixed(7).replace('.',',')).join(';'));}download(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),'skladani-kmitu.csv');};
+el('sumPng').onclick=()=>{const ids=el('sumRates').checked?['sumGX','sumGV','sumGA']:['sumGX'],src=ids.map(el),out=document.createElement('canvas'),W=Math.max(...src.map(c=>c.width));out.width=W;out.height=src.reduce((n,c)=>n+c.height+42,60);const g=out.getContext('2d');g.fillStyle='white';g.fillRect(0,0,W,out.height);g.fillStyle='#172b3e';g.font='bold 22px system-ui';g.fillText('Skládání kmitů a rázy',16,33);let y=60;src.forEach((c,i)=>{g.font='16px system-ui';g.fillText(['Poloha x(t) [m]','Rychlost v(t) [m/s]','Zrychlení a(t) [m/s²]'][i],15,y+20);g.drawImage(c,0,y+35);y+=c.height+42;});out.toBlob(b=>{if(b)download(b,'skladani-kmitu.png');});};
+function loop(now){if(active&&playing){if(last){t+=Math.min(.1,(now-last)/1000)*Number(el('sumSpeed').value);draw();}last=now;}requestAnimationFrame(loop);}
+updateControls();requestAnimationFrame(loop);
+})();
+</script></body></html>
